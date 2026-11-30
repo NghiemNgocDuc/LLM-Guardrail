@@ -21,10 +21,10 @@ if [ -z "${DATABASE_URL:-}" ]; then
   exit 1
 fi
 
-if command -v venv312/bin/python &>/dev/null; then
-  PY=venv312/bin/python
-elif command -v venv/bin/python &>/dev/null; then
-  PY=venv/bin/python
+if [ -x .venv/bin/python ]; then
+  PY=.venv/bin/python
+elif command -v python3.12 &>/dev/null; then
+  PY=python3.12
 else
   PY=python
 fi

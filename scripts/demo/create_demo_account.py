@@ -1,7 +1,12 @@
 import argparse
 import asyncio
+import sys
+from pathlib import Path
 
 from sqlalchemy import select
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.database import AsyncSessionLocal
 from app.deps import hash_api_key, hash_password

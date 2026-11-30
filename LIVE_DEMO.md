@@ -38,7 +38,7 @@ DEMO_MAX_OUTPUT_TOKENS=2048
 After the app can connect to the database:
 
 ```bash
-python scripts/create_demo_account.py \
+python scripts/demo/create_demo_account.py \
   --email demo@example.com \
   --password <demo-password> \
   --org-name "Demo Org"

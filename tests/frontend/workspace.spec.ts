@@ -58,17 +58,17 @@ async function preview(page: Page, filename: string) {
   await page.screenshot({ path: `test-results/previews/${filename}.png`, fullPage: await page.locator(".app-shell").count() === 0 });
 }
 
-test("login is usable alongside its illustrative journey; keyboard sign-in works", async ({ page }, info) => {
+test("login explains the product inline; keyboard sign-in works", async ({ page }, info) => {
   const requests = await mockApi(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Welcome back." })).toBeVisible();
-  const journey = page.getByRole("region", { name: "How guardrails work", exact: true });
-  await journey.getByRole("button", { name: "Risky instruction", exact: true }).click();
-  await expect(journey.getByRole("button", { name: "Risky instruction", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await journey.getByRole("button", { name: "Private detail", exact: true }).click();
-  await expect(journey).toHaveAttribute("data-state", "complete");
-  await expect(journey.getByRole("button", { name: "Pause example", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Sign in", exact: true })).toBeVisible();
+  const introduction = page.getByRole("region", { name: "About LLM Guardrail", exact: true });
+  await expect(introduction).toContainText("What is LLM Guardrail?");
+  await introduction.getByRole("button", { name: "Show full introduction" }).click();
+  await expect(page.locator(".gr-auth-page svg")).toHaveCount(0);
+  await expect(introduction.locator(".gr-auth-stream")).toContainText("see why it was allowed or blocked.");
+  await expect(introduction.getByRole("button")).toHaveCount(0);
   await assertNoOverflow(page);
   await preview(page, `login-${info.project.name}`);
   const accessibility = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
@@ -78,6 +78,32 @@ test("login is usable alongside its illustrative journey; keyboard sign-in works
   await page.getByLabel("Password", { exact: true }).press("Enter");
   await expect(page.getByRole("heading", { name: "Your AI, in perspective." })).toBeVisible();
   expect(requests.filter(request => request.path === "/auth/login")).toHaveLength(1);
+});
+
+test.describe("sign-in typing preview", () => {
+  test("the introduction adds words once without calling the API", async ({ browser, baseURL }, info) => {
+    const page = await browser.newPage({ baseURL, viewport: info.project.use.viewport, recordVideo: { dir: info.outputDir, size: { width: 1280, height: 900 } } });
+    const requests = await mockApi(page);
+    await page.emulateMedia({ reducedMotion: info.project.name === "mobile" ? "reduce" : "no-preference" });
+    await page.goto("/");
+    const introduction = page.getByRole("region", { name: "About LLM Guardrail", exact: true });
+    const response = introduction.locator(".gr-auth-stream");
+    await expect(response).toHaveText(/^LLM/);
+    const firstWords = await response.innerText();
+    expect(firstWords).not.toContain("see why it was allowed or blocked.");
+    const email = page.getByLabel("Email address", { exact: true });
+    const initialPosition = await email.boundingBox();
+    await email.fill("reviewer@example.com");
+    await expect.poll(async () => (await response.innerText()).length).toBeGreaterThan(firstWords.length);
+    await expect(response).toContainText("see why it was allowed or blocked.", { timeout: 15_000 });
+    expect((await email.boundingBox())!.y).toBe(initialPosition!.y);
+    await expect(email).toHaveValue("reviewer@example.com");
+    await expect(introduction.getByRole("button")).toHaveCount(0);
+    expect(requests).toEqual([]);
+    await page.close();
+    await mkdir("test-results/previews", { recursive: true });
+    await page.video()!.saveAs(`test-results/previews/sign-in-typing-${info.project.name}.webm`);
+  });
 });
 
 test("login errors, signup, and password recovery retain working forms", async ({ page }) => {
@@ -106,7 +132,7 @@ test("verification and reset links work with an existing login session", async (
   await expect(page.getByText("Email verified. You can sign in.")).toBeVisible();
   expect(requests.filter(request => request.path === "/auth/verify-email")).toHaveLength(1);
   await page.goto("/reset-password?token=ui-reset-token");
-  await expect(page.getByRole("heading", { name: "A fresh start." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Reset password" })).toBeVisible();
   await page.getByLabel("New password", { exact: true }).fill("valid-password");
   await page.getByLabel("Confirm password", { exact: true }).fill("valid-password");
   await page.getByRole("button", { name: "Update password", exact: true }).click();

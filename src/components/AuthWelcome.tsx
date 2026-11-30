@@ -1,14 +1,32 @@
-import AppIcon from "./AppIcon";
-import RequestJourney from "./RequestJourney";
+﻿import { useEffect, useState } from "react";
+
+const INTRODUCTION = "LLM Guardrail checks messages before they reach your AI, and checks the responses that come back.\n\nSet rules for private information and unsafe requests. Test a prompt, review the result, and see why it was allowed or blocked.";
+const WORDS = INTRODUCTION.match(/\S+\s*/g) || [];
 
 export default function AuthWelcome() {
+  const [visibleWords, setVisibleWords] = useState(0);
+  const done = visibleWords >= WORDS.length;
+
+  useEffect(() => {
+    if (done) return;
+    const previousWord = WORDS[visibleWords - 1] || "";
+    const delay = visibleWords === 0 ? 650 : /[.!?]\s*$/.test(previousWord) ? 420 : 145;
+    const timer = window.setTimeout(() => setVisibleWords(count => count + 1), delay);
+    return () => window.clearTimeout(timer);
+  }, [visibleWords, done]);
+
   return (
-    <section className="gr-auth-story" aria-labelledby="gr-auth-hero-title">
-      <p className="gr-auth-eyebrow"><AppIcon name="sparkles" size={15} /> GOOD IDEAS. CLEAR BOUNDARIES.</p>
-      <h2 id="gr-auth-hero-title" className="gr-auth-story-title"><span className="gr-auth-title-lead">Helpful AI.</span><span className="gr-auth-title-accent">A little peace of mind.<svg viewBox="0 0 560 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18C135 4 335 3 554 13" /></svg></span></h2>
-      <p className="gr-auth-story-description">A guardrail is a thoughtful check between you and AI. Catch private details and risky instructions, with clear reasons when something needs attention.</p>
-      <RequestJourney />
-      <p className="gr-auth-story-note"><AppIcon name="help" size={16} /><span>A little curiosity goes a long way. Try an example above.</span></p>
+    <section className="gr-auth-introduction" aria-label="About LLM Guardrail">
+      <p className="gr-auth-question">What is LLM Guardrail?</p>
+      <div className="gr-auth-answer-heading">
+        <span>LLM Guardrail</span>
+        {!done && <button type="button" className="gr-auth-playback" onClick={() => setVisibleWords(WORDS.length)} aria-label="Show full introduction">Show all</button>}
+      </div>
+      <div className="gr-auth-stream-frame" aria-hidden="true">
+        <p className="gr-auth-stream-measure">{INTRODUCTION}</p>
+        <p className="gr-auth-stream">{WORDS.slice(0, visibleWords).join("")}{!done && <span className="gr-auth-stream-cursor" />}</p>
+      </div>
+      <p className="gr-auth-sr-only">{INTRODUCTION}</p>
     </section>
   );
 }

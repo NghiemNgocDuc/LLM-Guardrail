@@ -10,8 +10,8 @@ all reachable skill history. Missing Git objects, unreadable skills, and skill
 symlinks block verification.
 
 The standalone Go companion and `SKILL_GUARD_BIN` do not replace this gate.
-The hook searches `.venv`, `venv312`, then `python3` / `python`; set `PYTHON` to
-a working interpreter if needed. Install the repository's Python dependencies.
+The hook searches `.venv`, `python3.12`, then `python3` / `python`; set `PYTHON`
+to a working interpreter if needed. Install the repository's Python dependencies.
 
 ## Install once per clone
 

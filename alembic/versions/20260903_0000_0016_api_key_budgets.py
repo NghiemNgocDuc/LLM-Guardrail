@@ -16,7 +16,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    # Idempotent: the public demo seed (scripts/create_public_demo.sql) also
+    # Idempotent: the public demo seed (scripts/demo/create_public_demo.sql) also
     # creates these columns via top-level ALTER TABLE ... IF NOT EXISTS for
     # users who paste the seed directly in Supabase SQL Editor before running
     # migrations. If the seed ran first, op.add_column would raise

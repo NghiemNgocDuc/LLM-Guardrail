@@ -156,14 +156,15 @@ Use **Python 3.12**, **Node.js 22**, and a reachable **PostgreSQL** database.
 Redis is optional in development; an empty Redis URL uses in-memory limits.
 
 ```bash
-python -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 cp .env.example .env
 ```
 
-On PowerShell, activate with `.\.venv\Scripts\Activate.ps1` and copy the file
-with `Copy-Item`. Set these values in `.env`:
+On PowerShell, create the environment with `py -3.12 -m venv .venv`, activate
+with `.\.venv\Scripts\Activate.ps1`, and copy the file with `Copy-Item`. Set
+these values in `.env`:
 
 ```env
 APP_ENV=development

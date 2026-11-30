@@ -44,7 +44,7 @@ jobs:
         env:
           APP_ENV: development
           DATABASE_URL: ""
-          SECRET_KEY: test-secret-not-for-production
+          SECRET_KEY: test-secret-not-for-production-2026
         run: python -m pytest -q
 
   go-port-tests:
@@ -103,7 +103,7 @@ jobs:
         env:
           APP_ENV: development
           DATABASE_URL: ""
-          SECRET_KEY: test-secret-not-for-production
+          SECRET_KEY: test-secret-not-for-production-2026
         run: python -m pytest tests/test_guardrails.py tests/test_skill_guardrails.py tests/test_skill_guardrails_fixtures.py tests/test_skill_overrides.py tests/test_dangerous_commands.py tests/test_scan_agent_skills_cli.py tests/test_mcp_tools.py tests/test_guardrail_reasons.py -q
 
   golden-tests:
@@ -135,7 +135,7 @@ jobs:
       - name: Run golden harness (both engines)
         env:
           APP_ENV: development
-          SECRET_KEY: test-secret-not-for-production
+          SECRET_KEY: test-secret-not-for-production-2026
         run: python -m pytest tests/test_golden.py -q
 
   frontend-build:

@@ -16,34 +16,20 @@ async function completeJourney(page: Page, journey: Locator) {
   await expect(journey).toHaveAttribute("data-state", "complete");
 }
 
-async function mockSignedOutPage(page: Page) {
-  const requests: string[] = [];
-  await page.route("**/*", async route => {
-    const request = route.request(), url = new URL(request.url());
-    if (/posthog|sentry/i.test(url.hostname)) return route.abort();
-    if (/^\/(auth|analytics|chat|feedback|billing|org|policy|skills|memories|gateway)(\/|$)/.test(url.pathname)) {
-      if (request.method() !== "OPTIONS") requests.push(request.method() + " " + url.pathname);
-      return route.fulfill({ status: 200, json: {} });
-    }
-    return route.continue();
-  });
-  return requests;
-}
-
-test("the illustrative journey pauses, finishes once, and replays without submitting the sign-in form", async ({ page }) => {
-  const requests = await mockSignedOutPage(page);
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.clock.install({ time: new Date("2026-10-24T12:00:00Z") });
-  await page.clock.pauseAt(new Date("2026-10-24T12:00:01Z"));
-  await page.goto("/");
+test("the dashboard journey pauses, finishes once, and replays without sending a request", async ({ page }) => {
+  const mocks = await mockWorkspace(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?view=dashboard");
   const journey = page.getByRole("region", { name: journeyName, exact: true });
-  await expect(journey).toHaveAttribute("data-state", "playing");
-  const email = page.getByLabel("Email address", { exact: true });
-  const password = page.getByLabel("Password", { exact: true });
-  await email.fill("reviewer@example.com");
-  await password.fill("valid-password");
+  await expect(journey).toHaveAttribute("data-state", "complete");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
 
   const playback = journey.getByRole("button", { name: playbackName });
+  await expect(playback).toHaveAccessibleName("Replay example");
+  await page.clock.install({ time: new Date("2026-10-24T12:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-10-24T12:00:01Z"));
+  await playback.click();
+  await expect(journey).toHaveAttribute("data-state", "playing");
   await playback.focus();
   await page.keyboard.press("Enter");
   await expect(playback).toHaveAccessibleName("Resume example");
@@ -70,27 +56,28 @@ test("the illustrative journey pauses, finishes once, and replays without submit
   await expect(journey).toHaveAttribute("data-state", "complete");
   await expect(journey).toHaveAttribute("data-step", "2");
   await expect(playback).toHaveCount(0);
+  expect(await journey.evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === "running").length)).toBe(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(playback).toHaveAccessibleName("Replay example");
-  expect(await journey.evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === "running").length)).toBe(0);
   await page.clock.runFor(10_000);
   await expect(journey).toHaveAttribute("data-state", "complete");
   await playback.focus();
   await page.keyboard.press("Enter");
   await expect(journey).toHaveAttribute("data-state", "playing");
   await completeJourney(page, journey);
-  await expect(email).toHaveValue("reviewer@example.com");
-  await expect(password).toHaveValue("valid-password");
-  expect(requests).toEqual([]);
+  expect(mocks.requests.filter(request => request.method !== "GET")).toEqual([]);
+  expect(mocks.unknown).toEqual([]);
 });
 
 test("keyboard step exploration stays paused until the visitor resumes or chooses an example", async ({ page }) => {
-  const requests = await mockSignedOutPage(page);
+  const mocks = await mockWorkspace(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?view=dashboard");
+  const journey = page.getByRole("region", { name: journeyName, exact: true });
+  await expect(journey).toHaveAttribute("data-state", "complete");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.clock.install({ time: new Date("2026-10-24T12:00:00Z") });
   await page.clock.pauseAt(new Date("2026-10-24T12:00:01Z"));
-  await page.goto("/");
-  const journey = page.getByRole("region", { name: journeyName, exact: true });
   const steps = journey.getByRole("group", { name: "Explore the three steps", exact: true });
   const checkStep = steps.getByRole("button", { name: "Step 2: A quick check", exact: true });
   await checkStep.focus();
@@ -136,7 +123,8 @@ test("keyboard step exploration stays paused until the visitor resumes or choose
   await checkStep.focus();
   await page.keyboard.press("Enter");
   await expect(narrative).toContainText("With an email-redaction rule, the address is hidden before the message continues.");
-  expect(requests).toEqual([]);
+  expect(mocks.requests.filter(request => request.method !== "GET")).toEqual([]);
+  expect(mocks.unknown).toEqual([]);
 });
 
 test("dashboard examples explain decisions without sending a real request or changing activity", async ({ page }, info) => {
@@ -190,31 +178,26 @@ test("an empty activity period invites a request without inventing a delivery ra
   expect(mocks.unknown).toEqual([]);
 });
 
-test("reduced motion keeps the complete sign-in explanation readable without playback", async ({ page }, info) => {
-  const requests = await mockSignedOutPage(page);
+test("the sign-in introduction can be completed without waiting", async ({ page }, info) => {
+  const requests: string[] = [];
+  await page.route("**/*", async route => {
+    const url = new URL(route.request().url());
+    if (/posthog|sentry/i.test(url.hostname)) return route.abort();
+    if (/^\/auth(\/|$)/.test(url.pathname)) {
+      requests.push(route.request().method() + " " + url.pathname);
+      return route.fulfill({ status: 200, json: {} });
+    }
+    return route.continue();
+  });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const journey = page.getByRole("region", { name: journeyName, exact: true });
-  await expect(journey).toHaveAttribute("data-state", "complete");
-  await expect(journey).toHaveAttribute("data-step", "2");
-  await expect(journey.getByRole("button", { name: playbackName })).toHaveCount(0);
-  await expect(journey.getByRole("button", { name: "Everyday question", exact: true })).toHaveAttribute("aria-pressed", "true");
-  for (const label of ["Your message", "A quick check", "What happens next", "Illustrative example"]) {
-    await expect(journey.getByText(label, { exact: true })).toBeVisible();
-  }
-  await expect(journey.getByText("Help me write a friendly thank-you note.", { exact: true })).toBeVisible();
-  await expect(journey.getByText("Thanks for your help. You made my day!", { exact: true })).toBeVisible();
-  await expect(journey.getByText("Examples only. Your workspace rules determine the result.", { exact: true })).toBeVisible();
-  expect(await journey.evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === "running").length)).toBe(0);
+  const preview = page.getByRole("region", { name: "About LLM Guardrail", exact: true });
+  await preview.getByRole("button", { name: "Show full introduction" }).click();
+  await expect(preview.locator(".gr-auth-stream")).toContainText("see why it was allowed or blocked.");
+  await expect(preview.getByRole("button")).toHaveCount(0);
+  expect(await preview.evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === "running").length)).toBe(0);
   await mkdir("test-results/previews", { recursive: true });
   await page.screenshot({ path: `test-results/previews/sign-in-${info.project.name}.png`, fullPage: true });
-  await journey.getByRole("button", { name: "Private detail", exact: true }).click();
-  await expect(journey).toHaveAttribute("data-state", "complete");
-  await expect(journey.getByRole("button", { name: playbackName })).toHaveCount(0);
-  await journey.getByRole("button", { name: "Step 1: Your message", exact: true }).click();
-  await expect(journey).toHaveAttribute("data-state", "complete");
-  await expect(journey).toHaveAttribute("data-step", "0");
-  await expect(journey.getByRole("button", { name: playbackName })).toHaveCount(0);
   expect(requests).toEqual([]);
 });
 
@@ -224,6 +207,27 @@ const viewports = [
   { width: 812, height: 375, zoom: 1 },
   { width: 375, height: 812, zoom: 1.25 },
 ];
+
+test("the sign-in conversation fits narrow, landscape, and enlarged layouts", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "Custom viewports are covered once.");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.evaluate(zoom => { document.documentElement.style.zoom = String(zoom); }, viewport.zoom);
+    const preview = page.getByRole("region", { name: "About LLM Guardrail", exact: true });
+    await expect(preview).toBeVisible();
+    await expect(page.getByLabel("Email address", { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    for (const button of await page.locator(".gr-auth-form-shell button:visible").all()) {
+      await button.scrollIntoViewIfNeeded();
+      const bounds = await button.boundingBox();
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(viewport.width);
+      expect(bounds!.height).toBeGreaterThanOrEqual(44);
+    }
+  }
+});
 
 for (const viewport of viewports) {
   test(`the explanation fits at ${viewport.width}x${viewport.height}${viewport.zoom > 1 ? " with enlarged text" : ""}`, async ({ page }, info) => {

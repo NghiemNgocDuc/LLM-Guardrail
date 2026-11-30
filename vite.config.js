@@ -17,6 +17,15 @@ export default defineConfig(({ mode }) => {
     optimizeDeps: { entries: ["index.html"] },
     cacheDir: privateMode ? "node_modules/.vite-private" : "node_modules/.vite",
     server: { host: "0.0.0.0", port: 5173 },
-    build: { outDir: "dist" },
+    build: {
+      outDir: "dist",
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            charts: ["recharts"],
+          },
+        },
+      },
+    },
   };
 });

@@ -44,8 +44,8 @@
 .gr-dash-pulse-ring > svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .gr-dash-pulse-ring circle { fill: none; stroke-width: 7px; }
 .gr-dash-pulse-track { stroke: var(--gr-border); }
-.gr-dash-pulse-value { stroke: var(--gr-accent); stroke-linecap: round; }
-.gr-dash-pulse-ring > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--gr-accent); text-align: center; }
+.gr-dash-pulse-value { stroke: var(--gr-success); stroke-linecap: round; }
+.gr-dash-pulse-ring > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--gr-success); text-align: center; }
 .gr-dash-pulse-ring strong { font-size: 24px; line-height: 1.1; letter-spacing: -.04em; font-weight: 600; }
 .gr-dash-pulse-ring span { color: var(--gr-muted); font-size: 12px; line-height: 1.5; }
 .gr-dash-pulse-copy > .gr-dash-eyebrow { margin: 0 0 8px; font: 10px var(--gr-font); letter-spacing: .045em; }
@@ -91,7 +91,7 @@
 .gr-dash-chart-legend { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 11px; color: var(--gr-muted); margin-top: -6px; margin-bottom: 8px; }
 .gr-dash-chart-legend span { display: inline-flex; gap: 7px; align-items: center; }
 .gr-dash-chart-legend i { display: block; width: 14px; height: 3px; }
-.gr-dash-delivered-key { background: var(--gr-accent); }
+.gr-dash-delivered-key { background: var(--gr-success); }
 .gr-dash-blocked-key { border-top: 2px dashed var(--gr-dash-warning); }
 .gr-dash-chart-note { font-size: 10px; line-height: 1.7; color: var(--gr-muted); margin: 13px 0 0; }
 .gr-dash-tooltip { padding: 12px; border: 1px solid var(--gr-border); border-radius: 6px; background: var(--gr-surface); min-width: 160px; color: var(--gr-ink); box-shadow: 0 4px 16px rgb(24 42 35 / 8%); font-size: 11px; }
@@ -146,7 +146,7 @@
 .gr-dash-unit { color: var(--gr-muted); }
 .gr-dash-status { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--gr-border); border-radius: 4px; padding: 3px 7px; font-size: 10px; font-weight: 500; line-height: 1.5; white-space: nowrap; text-transform: capitalize; }
 .gr-dash-status > span { height: 4px; width: 4px; border-radius: 50%; background: currentColor; }
-.gr-dash-status-delivered { color: var(--gr-accent); background: var(--gr-accent-soft); }
+.gr-dash-status-delivered { color: var(--gr-success); background: var(--gr-success-soft); }
 .gr-dash-status-blocked { color: var(--gr-dash-warning); background: var(--gr-dash-warning-soft); }
 .gr-dash-status-error { color: var(--gr-dash-danger); background: var(--gr-dash-danger-soft); }
 .gr-dash-data-details { margin-top: 15px; }

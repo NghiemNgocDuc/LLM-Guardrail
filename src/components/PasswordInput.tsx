@@ -31,9 +31,10 @@ const passwordStyles: Record<string, CSSProperties> = {
   },
 };
 
-export default function PasswordInput({ value, onChange, style, ...inputProps }: {
+export default function PasswordInput({ value, onChange, style, textToggle = false, ...inputProps }: {
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  textToggle?: boolean;
 } & Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "value" | "onChange">) {
   const [visible, setVisible] = useState(false);
 
@@ -55,7 +56,7 @@ export default function PasswordInput({ value, onChange, style, ...inputProps }:
         aria-pressed={visible}
         title={visible ? "Hide password" : "Show password"}
       >
-        <AppIcon name={visible ? "eye-off" : "eye"} size={18} />
+        {textToggle ? (visible ? "Hide" : "Show") : <AppIcon name={visible ? "eye-off" : "eye"} size={18} />}
       </button>
     </div>
   );

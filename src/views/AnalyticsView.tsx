@@ -22,7 +22,7 @@ function TrafficChart({ series }: { series: TimeSeriesPoint[] }) {
         <Tooltip labelFormatter={(label) => dateLabel(String(label))} formatter={(value) => Number(value).toLocaleString()} contentStyle={{ background: "var(--gr-surface)", border: "1px solid var(--gr-border)", borderRadius: 8, fontSize: 12, color: "var(--gr-ink)" }} />
         <Legend iconType="plainline" wrapperStyle={{ fontSize: 11, paddingTop: 14, color: "var(--gr-muted)" }} />
         <Line type="linear" dataKey="total" name="All requests" stroke="var(--gr-accent)" strokeWidth={2} dot={series.length < 15} activeDot={{ r: 4 }} isAnimationActive={false} />
-        <Line type="linear" dataKey="delivered" name="Delivered" stroke="var(--gr-info)" strokeWidth={1.7} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
+        <Line type="linear" dataKey="delivered" name="Delivered" stroke="var(--gr-success)" strokeWidth={1.7} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
         <Line type="linear" dataKey="blocked" name="Not delivered" stroke="var(--gr-warning)" strokeWidth={1.7} dot={false} isAnimationActive={false} />
       </LineChart></ResponsiveContainer>
     </div>
