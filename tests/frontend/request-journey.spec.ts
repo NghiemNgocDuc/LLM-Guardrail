@@ -194,7 +194,7 @@ test("the sign-in introduction can be completed without waiting", async ({ page 
   const preview = page.getByRole("region", { name: "About LLM Guardrail", exact: true });
   await preview.getByRole("button", { name: "Show full introduction" }).click();
   await expect(preview.locator(".gr-auth-stream")).toContainText("see why it was allowed or blocked.");
-  await expect(preview.getByRole("button")).toHaveCount(0);
+  await expect(preview.getByRole("button", { name: /Replay/ })).toHaveCount(0);
   expect(await preview.evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === "running").length)).toBe(0);
   await mkdir("test-results/previews", { recursive: true });
   await page.screenshot({ path: `test-results/previews/sign-in-${info.project.name}.png`, fullPage: true });

@@ -19,10 +19,11 @@ This capture is scrolled to that section; all values are synthetic test data.
 
 ## Sign-in and interactive introduction
 
-The sign-in and Overview pages share an illustrative request journey. The
-capture uses reduced motion so the full example is visible in a still image.
+Sign-in has a typed introduction, an inline product-guide question field, and
+the account form. The capture selects **Show all** so the complete introduction
+is visible. Guide answers are local; model conversations require sign-in.
 
-![Sign-in page with a friendly three-step guardrail example](images/sign-in.png)
+![Sign-in page with a typed introduction and inline product guide](images/sign-in.png)
 
 ## Skill Guard
 

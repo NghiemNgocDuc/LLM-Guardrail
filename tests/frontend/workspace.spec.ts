@@ -68,7 +68,7 @@ test("login explains the product inline; keyboard sign-in works", async ({ page 
   await introduction.getByRole("button", { name: "Show full introduction" }).click();
   await expect(page.locator(".gr-auth-page svg")).toHaveCount(0);
   await expect(introduction.locator(".gr-auth-stream")).toContainText("see why it was allowed or blocked.");
-  await expect(introduction.getByRole("button")).toHaveCount(0);
+  await expect(introduction.getByRole("button", { name: /Replay/ })).toHaveCount(0);
   await assertNoOverflow(page);
   await preview(page, `login-${info.project.name}`);
   const accessibility = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
@@ -98,12 +98,60 @@ test.describe("sign-in typing preview", () => {
     await expect(response).toContainText("see why it was allowed or blocked.", { timeout: 15_000 });
     expect((await email.boundingBox())!.y).toBe(initialPosition!.y);
     await expect(email).toHaveValue("reviewer@example.com");
-    await expect(introduction.getByRole("button")).toHaveCount(0);
+    await expect(introduction.getByRole("button", { name: /Replay/ })).toHaveCount(0);
     expect(requests).toEqual([]);
     await page.close();
     await mkdir("test-results/previews", { recursive: true });
     await page.video()!.saveAs(`test-results/previews/sign-in-typing-${info.project.name}.webm`);
   });
+});
+
+test("the sign-in guide answers questions inline and keeps account details intact", async ({ page }, info) => {
+  const requests = await mockApi(page);
+  await page.goto("/");
+  const guide = page.getByRole("region", { name: "About LLM Guardrail", exact: true });
+  const question = guide.getByLabel("Ask about Guardrail", { exact: true });
+  const response = guide.locator(".gr-auth-stream");
+  const email = page.getByLabel("Email address", { exact: true });
+  await email.fill("reviewer@example.com");
+  await question.fill("   ");
+  await question.press("Enter");
+  await expect(question).toHaveAttribute("aria-invalid", "true");
+  await expect(question).toBeFocused();
+  await question.fill("How is my private data handled?");
+  await question.press("Enter");
+  await expect(guide.locator(".gr-auth-question")).toHaveText("How is my private data handled?");
+  await expect(response).toHaveText(/^Your/);
+  await expect(question).toBeFocused();
+  await question.fill("Which models can I use?");
+  await question.press("Enter");
+  await guide.getByRole("button", { name: "Show full introduction" }).click();
+  await expect(response).toContainText("OpenAI, Anthropic, Gemini");
+  await expect(response).not.toContainText("Your workspace rules can block");
+  await expect(email).toHaveValue("reviewer@example.com");
+  await expect(page.locator(".gr-auth-page svg")).toHaveCount(0);
+  await expect(guide.getByRole("button", { name: /Replay/ })).toHaveCount(0);
+  await assertNoOverflow(page);
+  await preview(page, `sign-in-guide-${info.project.name}`);
+  const accessibility = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+  expect(accessibility.violations).toEqual([]);
+  for (const [prompt, answer] of [
+    ["How does login work?", "Create an account or sign in"],
+    ["How do I sign in?", "Create an account or sign in"],
+    ["How do I use rules?", "Rules check for exposed credentials"],
+    ["What gets logged?", "Logging and storage depend on your deployment settings"],
+    ["Tell me a story", "it cannot answer that question yet"],
+  ]) {
+    await question.fill(prompt);
+    await question.press("Enter");
+    await guide.getByRole("button", { name: "Show full introduction" }).click();
+    await expect(response).toContainText(answer);
+  }
+  await question.fill("What is the weather tomorrow?");
+  await question.press("Enter");
+  await guide.getByRole("button", { name: "Show full introduction" }).click();
+  await expect(response).toContainText("it cannot answer that question yet");
+  expect(requests).toEqual([]);
 });
 
 test("login errors, signup, and password recovery retain working forms", async ({ page }) => {

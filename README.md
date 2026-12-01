@@ -36,9 +36,12 @@ the scan decision before loading content.
 
 New to the app? Open **Help & getting started** in the sidebar for an introduction,
 examples, and a glossary. The **? Help** button explains the current page and
-suggests a useful next step. The sign-in page also has a **What is this?** introduction.
+suggests a useful next step. Sign-in includes a short, word-by-word introduction
+and an **Ask about Guardrail** field for product-guide questions. It answers
+questions about privacy, models, rules, agent skills, and setup locally, without
+sending a model request. The form remains usable while an answer appears.
 
-Sign-in and Overview include an illustrated, three-step example: **your message
+Overview includes an illustrated, three-step example: **your message
 → a quick check → what happens next**. Try an everyday question, a private detail,
 or a risky instruction to understand the possible outcomes. The animation plays
 once, with pause and replay controls, and respects reduced-motion preferences.
@@ -49,7 +52,7 @@ summary calculated from your workspace's real request counts.
 See the [activity view](docs/SCREENSHOTS.md#activity) for delivery counts,
 outcomes, and request charts.
 
-![Welcoming sign-in page with an illustrated explanation of guardrails](docs/images/sign-in.png)
+![Sign-in page with a typed introduction and an inline product guide](docs/images/sign-in.png)
 
 Playground prompts use the gateway's current workspace policy. The browser does
 not veto drafts using a separate keyword list; the response inspector shows the

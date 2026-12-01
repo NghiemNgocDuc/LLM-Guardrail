@@ -1,11 +1,21 @@
 # Frontend design
 
-The interface uses a forest-green and warm-white palette, DM Sans
+The interface uses an indigo and cool-white palette, DM Sans
 for text, and IBM Plex Mono for prompts and request metadata. Shared colors,
 surfaces, typography, and interaction states live in `src/styles/global.css`.
 Each redesigned page has a scoped stylesheet.
 
-Sign-in and Overview share a friendly, illustrated request journey: your message,
+Sign-in uses a single column with an icon-free, word-by-word product introduction
+and a compact account form. The **Ask about Guardrail** field looks up short
+answers in a local product guide. A new question replaces the current answer;
+unsupported questions explain the guide's scope. This is not a live model chat.
+Enter submits, the question field retains focus, and account values are preserved.
+The text reveals once per question, with **Show all** to finish immediately and
+no replay control. Space is reserved while text appears, and screen readers get
+the complete answer once. Motion is limited to typing and brief control-state
+transitions; reduced-motion preferences disable the latter.
+
+Overview has an illustrated request journey: your message,
 a quick check, and what happens next. Everyday questions, private details, and risky
 instructions explain the product without requiring technical vocabulary.
 The illustrated checkpoint gives the message, rule check, and outcome a clear
@@ -27,8 +37,7 @@ The journey plays once, with a persistent pause/resume/replay button. Its short
 sequence highlights the three stages while the message and outcome stay readable.
 Reduced motion shows the complete static example immediately, including when
 the system preference changes while the page is open. Scenario controls work
-with a keyboard and retain focus. The sign-in form stays usable during playback
-and comes first in both visual and keyboard order on phones.
+with a keyboard and retain focus.
 
 The workspace has grouped navigation, URL-backed views, a keyboard-accessible
 page-jump dialog, light/dark themes, and a mobile drawer. Route-level lazy

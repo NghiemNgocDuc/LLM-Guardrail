@@ -28,7 +28,7 @@
 .gr-auth-wordmark-light { font-weight: 400; }
 .gr-auth-layout { width: min(560px, 100%); margin: 0 auto; padding: clamp(20px, 4vh, 48px) 0 48px; }
 .gr-auth-introduction { display: flex; flex-direction: column; }
-.gr-auth-question { align-self: flex-end; margin: 0 0 24px; padding: 11px 18px; border-radius: 20px; background: var(--auth-subtle); color: var(--auth-accent-strong); font-size: 14px; line-height: 1.6; }
+.gr-auth-question { align-self: flex-end; max-width: 90%; overflow-wrap: anywhere; margin: 0 0 24px; padding: 11px 18px; border-radius: 18px 18px 4px 18px; background: var(--auth-subtle); color: var(--auth-ink); font-size: 14px; line-height: 1.6; }
 .gr-auth-answer-heading { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 14px; font-weight: 600; }
 .gr-auth-playback { min-width: 64px; min-height: 44px; margin: -6px -9px -6px auto; padding: 8px; border: 0; border-radius: 6px; background: transparent; color: var(--auth-muted); font-size: 12px !important; font-weight: 400; }
 .gr-auth-playback:hover { color: var(--auth-ink); background: var(--auth-subtle); }
@@ -36,6 +36,17 @@
 .gr-auth-stream, .gr-auth-stream-measure { grid-area: 1 / 1; margin: 0; font-size: 16px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
 .gr-auth-stream-measure { visibility: hidden; pointer-events: none; }
 .gr-auth-stream-cursor { display: inline-block; width: 2px; height: 1em; margin-left: -2px; vertical-align: -.1em; background: var(--auth-ink); }
+.gr-auth-guide-label { margin-left: 9px; color: var(--auth-muted); font-size: 11px; font-weight: 400; }
+.gr-auth-guide-form { margin-top: 24px; }
+.gr-auth-guide-form > label { display: block; margin-bottom: 8px; color: var(--auth-ink); font-size: 12px; font-weight: 500; }
+.gr-auth-composer { display: flex; align-items: center; gap: 8px; padding: 5px; border: 1px solid var(--auth-control-border); border-radius: 12px; background: var(--auth-surface); box-shadow: 0 2px 5px rgb(23 32 51 / 3%); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.gr-auth-composer:focus-within { border-color: var(--auth-accent); box-shadow: 0 0 0 3px var(--gr-focus-ring); }
+.gr-auth-composer input { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 0; outline: none; background: transparent; color: var(--auth-ink); font-size: 14px; }
+.gr-auth-composer input::placeholder { color: var(--auth-muted); opacity: 1; }
+.gr-auth-composer button { flex-shrink: 0; min-width: 58px; min-height: 44px; padding: 10px 14px; border: 1px solid transparent; border-radius: 8px; background: var(--auth-subtle); color: var(--auth-accent-strong); font-size: 13px; font-weight: 500; }
+.gr-auth-composer button:hover { border-color: var(--auth-accent); background: var(--gr-accent-soft); }
+.gr-auth-composer button:active { background: var(--auth-border); }
+.gr-auth-guide-hint { min-height: 18px; margin: 8px 0 0; color: var(--auth-muted); font-size: 11px; line-height: 1.6; }
 .gr-auth-form-shell { width: 100%; margin: 30px auto 0; padding-top: 24px; border-top: 1px solid var(--auth-border); }
 .gr-auth-form-card { max-width: 400px; margin: 0 auto; }
 .gr-auth-form-heading { margin-bottom: 18px; }
@@ -92,6 +103,8 @@
   .gr-auth-stream, .gr-auth-stream-measure { font-size: 15px; line-height: 1.75; }
   .gr-auth-form-shell { margin-top: 24px; padding-top: 20px; }
   .gr-auth-field input { font-size: 16px !important; }
+  .gr-auth-composer input { font-size: 16px; padding-left: 9px; }
+  .gr-auth-guide-label { margin-left: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gr-auth-page *, .gr-auth-page *::before, .gr-auth-page *::after { animation: none !important; transition: none !important; }
