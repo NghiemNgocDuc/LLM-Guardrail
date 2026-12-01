@@ -14,7 +14,7 @@ self-hosted Ollama inference.
 [API guide](docs/API_GUIDE.md) ·
 [Private self-hosting](docs/PRIVATE_SELF_HOSTING.md)
 
-![LLM Guardrail Overview with an interactive guardrail illustration and workspace shortcuts](docs/images/dashboard.png)
+![LLM Guardrail Overview with request metrics, traffic, policy activity, and request review](docs/images/dashboard.png)
 
 *The actual web app rendered locally with synthetic test data. More views and
 capture instructions are in the [screenshot guide](docs/SCREENSHOTS.md).*
@@ -41,16 +41,11 @@ and an **Ask about Guardrail** field for product-guide questions. It answers
 questions about privacy, models, rules, agent skills, and setup locally, without
 sending a model request. The form remains usable while an answer appears.
 
-Overview includes an illustrated, three-step example: **your message
-→ a quick check → what happens next**. Try an everyday question, a private detail,
-or a risky instruction to understand the possible outcomes. The animation plays
-once, with pause and replay controls, and respects reduced-motion preferences.
-These examples do not send real requests or change your workspace activity.
-Select a numbered step to explore the explanation at your own pace. Overview
-also offers shortcuts to prompts, rules, and request logs, plus an activity
-summary calculated from your workspace's real request counts.
-See the [activity view](docs/SCREENSHOTS.md#activity) for delivery counts,
-outcomes, and request charts.
+Overview puts request totals, traffic, and triggered rules first. Select a date
+range or refresh to load current workspace activity. Switch between **All requests**
+and **Needs review** to inspect recent outcomes, then open the full request logs
+for more detail. Provider and token usage expand when needed.
+See the [activity view](docs/SCREENSHOTS.md#activity) for the request review filter.
 
 ![Sign-in page with a typed introduction and an inline product guide](docs/images/sign-in.png)
 

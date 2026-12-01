@@ -7,15 +7,15 @@ figures, prompts, and identifiers are test data, not a live customer account.
 
 ## Overview
 
-![Overview with an illustrated guardrail example and workspace shortcuts](images/dashboard.png)
+![Overview with request metrics, traffic, triggered rules, and recent requests](images/dashboard.png)
 
 ## Activity
 
-Overview's activity summary explains the actual dashboard response, including
-the share delivered and the counts for each blocked, limited, or failed outcome.
-This capture is scrolled to that section; all values are synthetic test data.
+The **Needs review** filter shows recent blocked, rate-limited, and failed
+requests with their reasons. This capture selects that filter and focuses on
+the request list; all values are synthetic test data.
 
-![Activity at a glance with delivery rate, request metrics, and traffic charts](images/activity.png)
+![Request review filter with the recorded reason for a blocked request](images/activity.png)
 
 ## Sign-in and interactive introduction
 
@@ -49,7 +49,7 @@ From the repository root, install Node.js 22 and the frontend dependencies:
 ```bash
 npm ci
 npx playwright install chromium
-npm run test:frontend -- tests/frontend/all-views.spec.ts tests/frontend/help.spec.ts tests/frontend/request-journey.spec.ts --project=desktop --workers=1
+npm run test:frontend -- tests/frontend/all-views.spec.ts tests/frontend/help.spec.ts tests/frontend/dashboard.spec.ts --project=desktop --workers=1
 ```
 
 No API server or real credentials are needed. On Windows with Edge installed,
