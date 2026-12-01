@@ -55,11 +55,11 @@ fn redact_pii(
     patterns_in: Vec<(String, String, String)>,
 ) -> PyResult<Py<PyDict>> {
     let out = redact::redact(text, &patterns_in).map_err(PyRuntimeError::new_err)?;
-    let dict = PyDict::new_bound(py);
+    let dict = PyDict::new(py);
     dict.set_item("redacted_text", out.redacted_text)?;
     dict.set_item("pii_count", out.pii_count)?;
-    dict.set_item("pii_types", PyList::new_bound(py, out.pii_types))?;
-    let mapping = PyDict::new_bound(py);
+    dict.set_item("pii_types", PyList::new(py, out.pii_types)?)?;
+    let mapping = PyDict::new(py);
     for (k, v) in &out.mapping {
         mapping.set_item(k, v)?;
     }
@@ -80,13 +80,13 @@ fn scan_skill(py: Python<'_>, content: &str) -> PyResult<Option<Py<PyDict>>> {
     let Some(scan) = skill::scan_skill(content) else {
         return Ok(None);
     };
-    let dict = PyDict::new_bound(py);
+    let dict = PyDict::new(py);
     dict.set_item("risk_score", scan.risk_score)?;
     dict.set_item("line_count", scan.line_count)?;
     dict.set_item("char_count", scan.char_count)?;
-    let findings = PyList::empty_bound(py);
+    let findings = PyList::empty(py);
     for f in &scan.findings {
-        let fd = PyDict::new_bound(py);
+        let fd = PyDict::new(py);
         fd.set_item("category", &f.category)?;
         fd.set_item("check", &f.check)?;
         fd.set_item("reason", &f.reason)?;
