@@ -24,8 +24,10 @@ python -m grpc_tools.protoc \
   grpc_gateway/chat_guardrail.proto
 ```
 
-`grpcio==1.83.0` is pinned in `requirements.txt` (runtime); `grpcio-tools`
-is only needed to regenerate. After regenerating, restore the relative
+`grpcio==1.83.0` and `protobuf==7.35.1` are pinned in `requirements.txt`
+as runtime dependencies for the checked-in stubs. Keep these pins compatible
+with the generated files when regenerating them. `grpcio-tools` is only
+needed to regenerate. After regenerating, restore the relative
 import in `chat_guardrail_pb2_grpc.py`:
 
 ```python

@@ -61,3 +61,4 @@ strawberry-graphql==0.327.2
 # gRPC input-guard service (grpc_gateway/) — same InputGuardrail engine as
 # /chat, exposed for high-throughput streaming check clients.
 grpcio==1.83.0
+protobuf==7.35.1             # Runtime required by the checked-in gRPC message stubs
