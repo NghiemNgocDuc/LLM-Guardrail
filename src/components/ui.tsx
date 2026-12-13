@@ -5,8 +5,8 @@ import type { IconName } from "./AppIcon";
 import "../styles/ui.css";
 
 export type Tone = "neutral" | "success" | "warning" | "danger" | "info";
-export function PageHeader({ eyebrow, title, description, actions }: { eyebrow?: string; title: string; description?: ReactNode; actions?: ReactNode }) {
-  return <header className="ui-page-header"><div>{eyebrow && <p className="ui-eyebrow">{eyebrow}</p>}<h1>{title}</h1>{description && <div className="ui-page-description">{description}</div>}</div>{actions && <div className="ui-page-actions">{actions}</div>}</header>;
+export function PageHeader({ title, description, actions }: { title: string; description?: ReactNode; actions?: ReactNode }) {
+  return <header className="ui-page-header"><div><h1>{title}</h1>{description && <div className="ui-page-description">{description}</div>}</div>{actions && <div className="ui-page-actions">{actions}</div>}</header>;
 }
 export function Panel({ title, description, actions, children, className = "" }: { title?: string; description?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string }) {
   const id = useId();
@@ -25,11 +25,11 @@ export function Field({ label, htmlFor, hint, error, children }: { label: ReactN
   const control = canLink ? cloneElement(child, { id, "aria-describedby": [child.props["aria-describedby"], (hint || error) && detailId].filter(Boolean).join(" ") || undefined, "aria-invalid": Boolean(error) || undefined }) : children;
   return <div className="ui-field"><label className="ui-field-label" htmlFor={id}>{label}</label>{control}{(hint || error) && <div id={detailId} className={"ui-field-hint" + (error ? " ui-field-error" : "")}>{error || hint}</div>}</div>;
 }
-export function EmptyState({ icon = "layers", title, description, action }: { icon?: IconName; title: string; description?: ReactNode; action?: ReactNode }) {
-  return <div className="ui-empty"><span className="ui-empty-icon"><AppIcon name={icon} size={23} /></span><h3>{title}</h3>{description && <p>{description}</p>}{action && <div className="ui-empty-action">{action}</div>}</div>;
+export function EmptyState({ title, description, action }: { title: string; description?: ReactNode; action?: ReactNode }) {
+  return <div className="ui-empty"><h3>{title}</h3>{description && <p>{description}</p>}{action && <div className="ui-empty-action">{action}</div>}</div>;
 }
 export function Notice({ tone = "info", children }: { tone?: Tone; children: ReactNode }) {
-  return <div className={"ui-notice ui-tone-" + tone} role={tone === "danger" ? "alert" : "status"}><AppIcon name={tone === "success" ? "check" : tone === "danger" ? "activity" : "shield"} size={17} /><div>{children}</div></div>;
+  return <div className={"ui-notice ui-tone-" + tone} role={tone === "danger" ? "alert" : "status"}>{(tone === "success" || tone === "danger") && <AppIcon name={tone === "success" ? "check" : "activity"} size={17} />}<div>{children}</div></div>;
 }
 export function LoadingState({ label = "Loading…" }: { label?: string }) {
   return <div className="ui-loading" role="status"><span className="workspace-spinner" aria-hidden="true" /><span>{label}</span></div>;

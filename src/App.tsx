@@ -31,7 +31,7 @@ type UserOut = components["schemas"]["UserOut"];
 type NavItem = { id: string; label: string; icon: IconName; group: string; adminOnly?: boolean };
 const NAV: NavItem[] = [
   { id: "dashboard", label: "Overview", icon: "grid", group: "Workspace" },
-  { id: "chat", label: "LLM Playground", icon: "sparkles", group: "Workspace" },
+  { id: "chat", label: "LLM Playground", icon: "code", group: "Workspace" },
   { id: "skills", label: "Skill Guard", icon: "shield", group: "Workspace" },
   { id: "memory", label: "Memory", icon: "layers", group: "Workspace" },
   { id: "mandate", label: "MandateFlow", icon: "code", group: "Workspace" },
@@ -179,9 +179,9 @@ function WorkspaceShell({ user, setUser, signOut }: GateContext) {
     <a className="skip-link" href="#workspace-main">Skip to content</a>
     {sidebarOpen && mobile && <button type="button" className="workspace-scrim" aria-label="Close navigation" onClick={() => setSidebarOpen(false)} />}
     <aside ref={sidebarRef} className={"app-sidebar" + (sidebarOpen ? " sidebar-open" : "")} inert={mobile && !sidebarOpen ? true : undefined} role={mobile && sidebarOpen ? "dialog" : undefined} aria-modal={mobile && sidebarOpen ? true : undefined} aria-label="Workspace navigation" id="workspace-navigation">
-      <div className="workspace-brand-row"><a className="workspace-brand" href="?view=dashboard" onClick={event => navClick(event, "dashboard")}><span className="workspace-brand-mark"><AppIcon name="shield" size={21} /></span>LLM Guardrail</a>
+      <div className="workspace-brand-row"><a className="workspace-brand" href="?view=dashboard" onClick={event => navClick(event, "dashboard")}>LLM Guardrail</a>
         <button type="button" className="workspace-icon-button workspace-mobile-close" onClick={() => setSidebarOpen(false)} aria-label="Close navigation"><AppIcon name="close" /></button></div>
-      <button type="button" className="workspace-switch" onClick={() => navigate("teams")}><span className="workspace-avatar"><AppIcon name="layers" size={15} /></span><span className="workspace-switch-copy"><strong>Your workspace</strong><span>{user.is_admin ? "Administrator" : "Member"}</span></span><AppIcon name="chevron" size={13} /></button>
+      <button type="button" className="workspace-switch" onClick={() => navigate("teams")}><span className="workspace-switch-copy"><strong>Your workspace</strong><span>{user.is_admin ? "Administrator" : "Member"}</span></span><AppIcon name="chevron" size={13} /></button>
       <nav className="workspace-nav" aria-label="Main navigation">{["Workspace", "Observe", "Manage", "Resources"].map(group => <div className="workspace-nav-group" key={group}>
         <p className="workspace-nav-heading">{group}</p>{items.filter(item => item.group === group).map(item => <a key={item.id} className="workspace-nav-link" href={"?view=" + item.id} onClick={event => navClick(event, item.id)} aria-current={view === item.id || item.id === "teams" && view === "team" ? "page" : undefined}><AppIcon name={item.icon} size={17} /><span>{item.label}</span></a>)}</div>)}</nav>
       <div className="workspace-sidebar-footer"><button type="button" className="workspace-account" onClick={() => navigate("profile")} aria-label="Open your profile"><span className="workspace-avatar">{initials}</span><span className="workspace-account-copy"><strong>{displayName}</strong><span title={user.email}>{user.email}</span></span><AppIcon name="chevron" size={14} /></button></div>

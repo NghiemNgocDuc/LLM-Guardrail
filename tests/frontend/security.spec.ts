@@ -424,7 +424,7 @@ test("resolving a scan clears its stale decision and a one-time approval require
   await page.getByRole("button", { name: "Unblock once", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Nothing waiting for review", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Scan a skill", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Ready when you are", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "No scan results yet", exact: true })).toBeVisible();
   expect(scans).toBe(1);
   await page.getByRole("button", { name: "Scan skill", exact: true }).click();
   await expect(page.getByText("This scan allows the content.", { exact: true })).toBeVisible();

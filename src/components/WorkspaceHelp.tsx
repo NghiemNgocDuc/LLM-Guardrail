@@ -44,13 +44,13 @@ export function ProjectIntroHelp() {
       description={<p className="workspace-help-description">A place to try AI requests, check agent instructions, and understand why a safety check allowed or stopped something.</p>}
       footer={<Button variant="primary" onClick={() => setOpen(false)}>Got it</Button>}>
       <div className="workspace-help-content">
-        <h3>Think of it as a checkpoint for your AI.</h3>
+        <h3>Check prompts and agent instructions.</h3>
         <ol className="workspace-help-steps">
           <li>You write a prompt or paste a file of instructions for an AI agent.</li>
           <li>The app checks it for risks, such as leaked credentials or attempts to bypass your rules.</li>
           <li>You review the result. Allowed model requests continue to your configured AI provider.</li>
         </ol>
-        <p className="workspace-help-tip"><AppIcon name="sparkles" size={18} /><span>After signing in, open Help &amp; getting started for a simple walkthrough. Use made-up information while exploring the public demo.</span></p>
+        <p className="workspace-help-tip"><span>After signing in, open Help &amp; getting started for a simple walkthrough. Use made-up information while exploring the public demo.</span></p>
       </div>
     </Dialog>
   </>;

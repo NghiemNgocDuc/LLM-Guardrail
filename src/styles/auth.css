@@ -11,7 +11,7 @@
   min-height: 100vh;
   min-height: 100dvh;
   padding: 0 32px;
-  background: radial-gradient(ellipse at 50% 0, var(--gr-accent-soft), transparent 58%), var(--auth-bg);
+  background: var(--auth-bg);
   color: var(--auth-ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -39,7 +39,7 @@
 .gr-auth-guide-label { margin-left: 9px; color: var(--auth-muted); font-size: 11px; font-weight: 400; }
 .gr-auth-guide-form { margin-top: 24px; }
 .gr-auth-guide-form > label { display: block; margin-bottom: 8px; color: var(--auth-ink); font-size: 12px; font-weight: 500; }
-.gr-auth-composer { display: flex; align-items: center; gap: 8px; padding: 5px; border: 1px solid var(--auth-control-border); border-radius: 12px; background: var(--auth-surface); box-shadow: 0 2px 5px rgb(23 32 51 / 3%); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.gr-auth-composer { display: flex; align-items: center; gap: 8px; padding: 5px; border: 1px solid var(--auth-control-border); border-radius: 8px; background: var(--auth-surface); transition: border-color 160ms ease, box-shadow 160ms ease; }
 .gr-auth-composer:focus-within { border-color: var(--auth-accent); box-shadow: 0 0 0 3px var(--gr-focus-ring); }
 .gr-auth-composer input { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 0; outline: none; background: transparent; color: var(--auth-ink); font-size: 14px; }
 .gr-auth-composer input::placeholder { color: var(--auth-muted); opacity: 1; }

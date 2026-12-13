@@ -1,6 +1,6 @@
 .memory-page { display: grid; gap: 22px; min-width: 0; color: var(--gr-ink); }
 .memory-page > .ui-page-header { margin-bottom: 4px; }
-.memory-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(180px, 1.8fr); align-items: center; gap: 24px; padding: 23px; border: 1px solid var(--gr-border); border-radius: 12px; background: var(--gr-surface); }
+.memory-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(180px, 1.8fr); align-items: center; gap: 24px; padding: 23px; border: 1px solid var(--gr-border); border-radius: 8px; background: var(--gr-surface); }
 .memory-summary > div { border-right: 1px solid var(--gr-border); padding-right: 14px; }
 .memory-summary span { display: block; font-size: 11px; color: var(--gr-muted); line-height: 1.6; }
 .memory-summary strong { display: block; font-size: 27px; font-weight: 550; letter-spacing: -.04em; margin-top: 8px; line-height: 1.3; font-variant-numeric: tabular-nums; }
@@ -28,7 +28,7 @@
 .memory-group-label { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding: 0 2px; }
 .memory-group-label h2 { margin: 0; color: var(--gr-muted); font-size: 10px; font-weight: 550; letter-spacing: .08em; text-transform: uppercase; }
 .memory-group-label > span { color: var(--gr-muted); font: 10px var(--gr-mono); }
-.memory-card { border: 1px solid var(--gr-border); border-radius: 10px; background: var(--gr-surface); overflow: hidden; margin-bottom: 11px; transition: background-color var(--gr-motion-fast), border-color var(--gr-motion-fast), box-shadow var(--gr-motion-fast); }
+.memory-card { border: 1px solid var(--gr-border); border-radius: 8px; background: var(--gr-surface); overflow: hidden; margin-bottom: 11px; transition: background-color var(--gr-motion-fast), border-color var(--gr-motion-fast), box-shadow var(--gr-motion-fast); }
 .memory-card:hover { border-color: var(--gr-input-border); }
 .memory-card.is-selected { border-color: var(--gr-accent); box-shadow: 0 0 0 1px var(--gr-accent-soft); }
 .memory-card.is-pinned .memory-card-content { background: var(--gr-accent-soft); }

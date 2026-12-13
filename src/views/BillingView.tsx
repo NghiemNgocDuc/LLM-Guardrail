@@ -62,7 +62,7 @@ export default function BillingView() {
   }
 
   return <div className="accounts-page">
-    <PageHeader eyebrow="Usage & billing" title="Room for your next idea." description="See your token balance, buy credits, and keep track of your purchases." actions={<Button variant="secondary" icon="refresh" onClick={() => void load()} loading={loading}>Refresh balance</Button>} />
+    <PageHeader title="Usage & billing" description="Check your token balance and purchase history." actions={<Button variant="secondary" icon="refresh" onClick={() => void load()} loading={loading}>Refresh balance</Button>} />
     {info && <Notice tone="info">{info}</Notice>}
     {error && <Notice tone="danger">{error}{!wallet && <Button variant="ghost" onClick={() => void load()}>Try again</Button>}</Notice>}
     {loading && !wallet ? <LoadingState label="Loading your wallet and token packs" /> : wallet && config && <>
@@ -80,17 +80,17 @@ export default function BillingView() {
         </Panel>
       </div>
       <section id="token-packs" aria-labelledby="accounts-packs-title" className="accounts-section">
-        <div className="accounts-section-heading"><div><h2 id="accounts-packs-title">Find your next token pack</h2><p>One purchase. Credits added after confirmation.</p></div><Badge>{plans.length} packs available</Badge></div>
+        <div className="accounts-section-heading"><div><h2 id="accounts-packs-title">Token packs</h2><p>Credits are added after payment confirmation.</p></div><Badge>{plans.length} packs available</Badge></div>
         {plans.length ? <div className="accounts-plans">{plans.map((plan) => <article className="accounts-plan" key={plan.slug}>
-          <span className="accounts-kicker">{plan.name}</span><h3>{amount(plan.price_cents, plan.currency)}<small>one-time</small></h3>
-          <div className="accounts-plan-tokens">{number(plan.tokens)} tokens</div><p>{plan.description}</p>
+          <div><h3>{plan.name}</h3><p>{plan.description}</p></div>
+          <div className="accounts-plan-tokens">{number(plan.tokens)} tokens</div><div className="accounts-plan-price"><strong>{amount(plan.price_cents, plan.currency)}</strong><span>One-time payment</span></div>
           <Button variant="primary" onClick={() => void buyPlan(plan.slug)} loading={buying === plan.slug} disabled={Boolean(buying) || !config.billing_enabled}>Buy {plan.name}</Button>
-        </article>)}</div> : <EmptyState icon="card" title="No packs available" description="Token packs will appear when billing is configured." />}
+        </article>)}</div> : <EmptyState title="No packs available" description="Token packs will appear when billing is configured." />}
       </section>
       <Panel title="Purchase history" description="Your latest token purchases and their payment status." actions={<Badge>{purchases.length} records</Badge>}>
         {purchases.length ? <TableWrap label="Token purchase history"><table className="ui-table accounts-table"><thead><tr><th scope="col">Purchase</th><th scope="col">Tokens</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Created</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead><tbody>{purchases.map((purchase) => <tr key={purchase.id}>
           <td><strong className="accounts-table-name">{plans.find((plan) => plan.slug === purchase.plan_slug)?.name || purchase.plan_slug}</strong><span className="accounts-mono accounts-secondary">{purchase.id.slice(0, 8)}</span></td><td className="accounts-mono">{number(purchase.tokens_granted)}</td><td className="accounts-mono">{amount(purchase.amount_cents, purchase.currency)}</td><td><Badge tone={purchase.status === "completed" ? "success" : purchase.status === "pending" ? "warning" : "danger"}>{purchase.status}</Badge></td><td className="accounts-nowrap"><time dateTime={purchase.created_at}>{new Date(purchase.created_at).toLocaleDateString()}</time></td><td><Button variant="ghost" onClick={() => setReceipt(purchase)}>View record</Button></td>
-        </tr>)}</tbody></table></TableWrap> : <EmptyState icon="card" title="No purchases yet" description="Your first purchase will appear here with its payment status." />}
+        </tr>)}</tbody></table></TableWrap> : <EmptyState title="No purchases yet" description="Your first purchase will appear here with its payment status." />}
       </Panel>
     </>}
     <Dialog open={Boolean(receipt)} onClose={() => setReceipt(null)} title="Purchase record" description="Details of this token purchase." footer={<><Button variant="secondary" onClick={() => setReceipt(null)}>Close</Button><Button icon="logs" onClick={() => window.print()}>Print record</Button></>}>

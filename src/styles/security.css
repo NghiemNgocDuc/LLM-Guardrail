@@ -10,7 +10,7 @@
 .security-policy-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .security-managed-layout { grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); }
 .security-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.security-summary-grid > div { padding: 20px 22px; border: 1px solid var(--gr-border); border-radius: 12px; background: var(--gr-surface); min-width: 0; }
+.security-summary-grid > div { padding: 20px 22px; border: 1px solid var(--gr-border); border-radius: 8px; background: var(--gr-surface); min-width: 0; }
 .security-summary-grid span { display: block; color: var(--gr-muted); font-size: 12px; }
 .security-summary-grid strong { display: block; margin-top: 9px; color: var(--gr-ink); font-size: 30px; line-height: 1.2; font-weight: 550; letter-spacing: -.8px; }
 .security-summary-grid small { display: block; margin-top: 9px; color: var(--gr-muted); font-size: 11px; line-height: 1.5; }
@@ -74,7 +74,7 @@
 .security-scan-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--gr-border); margin-bottom: 18px; color: var(--gr-muted); font-size: 12px; }
 .security-scan-facts strong { display: block; margin-top: 5px; color: var(--gr-ink); font-size: 16px; font-weight: 500; }
 .security-findings, .security-result { display: flex; flex-direction: column; gap: 14px; }
-.security-finding { min-width: 0; padding: 16px; border: 1px solid var(--gr-border); background: var(--gr-subtle); border-radius: 9px; }
+.security-finding { min-width: 0; padding: 16px; border: 1px solid var(--gr-border); background: var(--gr-subtle); border-radius: 8px; }
 .security-finding + .security-finding { margin-top: 14px; }
 .security-findings .security-finding + .security-finding { margin-top: 0; }
 .security-finding p { color: var(--gr-muted); font-size: 12px; line-height: 1.7; margin: 10px 0; overflow-wrap: anywhere; }
@@ -122,3 +122,6 @@
   .security-rule { gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .security-switch-track, .security-switch-track::after { transition: none; } }
+
+.security-summary-grid { gap: 1px; background: var(--gr-border); border: 1px solid var(--gr-border); border-radius: 8px; overflow: hidden; }
+.security-summary-grid > div { border: 0; border-radius: 0; background: var(--gr-surface); }

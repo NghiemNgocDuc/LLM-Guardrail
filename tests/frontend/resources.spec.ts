@@ -7,7 +7,7 @@ test("settings section links scroll within the workspace without changing the pa
   await page.getByRole("navigation", { name: "Settings sections" }).getByRole("link", { name: "Password", exact: true }).click();
   await expect(page).toHaveURL(/view=settings#settings-password$/);
   await expect.poll(() => page.locator("main").evaluate(main => main.scrollTop)).toBeGreaterThan(100);
-  await expect(page.getByRole("heading", { name: "Make this workspace yours.", exact: true })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Settings", exact: true })).toHaveCount(1);
 });
 
 test("playground confirmation keeps keyboard focus, supports Escape and respects reduced motion", async ({ page }) => {

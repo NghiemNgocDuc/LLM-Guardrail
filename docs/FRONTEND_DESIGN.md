@@ -1,7 +1,7 @@
 # Frontend design
 
-The interface uses an indigo and cool-white palette, DM Sans
-for text, and IBM Plex Mono for prompts and request metadata. Shared colors,
+The interface uses neutral grey and white surfaces with a restrained blue accent,
+native system text, and system monospace for prompts and request metadata. Shared colors,
 surfaces, typography, and interaction states live in `src/styles/global.css`.
 Each redesigned page has a scoped stylesheet.
 
@@ -27,10 +27,16 @@ it does not submit prompts or change workspace data. Screen readers receive the
 result count when a filter changes. Provider and token usage use a native disclosure
 to keep the default view focused. Charts include expandable data tables.
 
-White surfaces, fine borders, compact headings, and restrained indigo controls
+White surfaces, fine borders, compact headings, and restrained blue controls
 keep the hierarchy clear. Metrics share one surface rather than a grid of decorated
 cards. Outcome colors indicate status, and direct links open the playground,
 policies, API keys, and request logs even when activity fails to load.
+
+The brand is a plain text home link without a logo. Page titles identify the
+actual task, and empty states explain the next action without decorative icons.
+Teams and token packs use compact rows with their actions alongside the details.
+The Playground opens directly to the prompt and results; longer request-flow
+explanations in Help and MandateFlow use native expandable sections.
 
 The workspace has grouped navigation, URL-backed views, a keyboard-accessible
 page-jump dialog, light/dark themes, and a mobile drawer. Route-level lazy
@@ -46,10 +52,9 @@ focus inside, return it on dismissal, and preserve their content while exiting.
 Destructive actions use contextual confirmations; pending actions stay disabled.
 
 Motion uses shared 120/220/320 ms durations and a consistent easing curve.
-Page changes enter gently, drawers move as a
-single surface, and dialogs have coordinated backdrop/entry/exit motion.
-Press feedback, theme icons, disclosure controls, result cards, and status
-messages use brief transitions. Internal settings links scroll within the
+Drawers move as a single surface, and dialogs have coordinated backdrop/entry/exit
+motion. Buttons and disclosure controls use brief transitions; changing pages or
+the theme does not animate the workspace content. Internal settings links scroll within the
 workspace; changing a view resets scroll immediately. Reduced-motion users
 receive immediate state changes. Overview has no sequenced animation.
 

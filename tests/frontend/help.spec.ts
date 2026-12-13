@@ -131,6 +131,14 @@ test("the beginner guide provides working task links and a discoverable navigati
   const mocks = await mockWorkspace(page);
   await page.goto("/?view=about");
   await expect(page.getByRole("heading", { name: "What would you like to do?", exact: true })).toBeVisible();
+  const explainer = page.locator(".resource-explainer");
+  await expect(explainer.getByRole("heading", { name: "Request flow", exact: true })).not.toBeVisible();
+  await explainer.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(explainer.getByRole("heading", { name: "Request flow", exact: true })).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(explainer.getByRole("heading", { name: "Request flow", exact: true })).not.toBeVisible();
+  await page.locator("main").evaluate(element => element.scrollTop = 0);
   await mkdir("test-results/previews", { recursive: true });
   await page.screenshot({ path: `test-results/previews/getting-started-${info.project.name}.png` });
   for (const [label, view] of [["Try a safe first prompt", "chat"], ["Check an agent skill", "skills"], ["Choose what gets checked", "policy"], ["Understand a decision", "logs"]]) {

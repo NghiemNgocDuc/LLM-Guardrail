@@ -3,7 +3,6 @@ import type { FormEvent } from "react";
 import { api } from "../utils/api";
 import type { components } from "../api-types";
 import { Badge, Button, Dialog, EmptyState, Field, LoadingState, Notice, PageHeader } from "../components/ui";
-import AppIcon from "../components/AppIcon";
 import "../styles/accounts.css";
 
 type Organization = components["schemas"]["OrgOut"];
@@ -78,15 +77,15 @@ export default function TeamsHubView({ user, onSwitch, onBack, onUserUpdate }: {
   }
 
   return <div className="accounts-page">
-    <PageHeader eyebrow="Shared workspaces" title="Good work happens together." description="Choose a team, create a fresh workspace, or manage the spaces you belong to." actions={<><Button variant="secondary" icon="refresh" loading={loading} onClick={() => void fetchTeams()}>Refresh</Button><Button variant="primary" icon="plus" onClick={() => { setCreateOpen(true); setNewName(""); setDialogError(""); }}>Create team</Button></>} />
+    <PageHeader title="Teams" description="Switch workspaces or manage your teams." actions={<><Button variant="secondary" icon="refresh" loading={loading} onClick={() => void fetchTeams()}>Refresh</Button><Button variant="primary" icon="plus" onClick={() => { setCreateOpen(true); setNewName(""); setDialogError(""); }}>Create team</Button></>} />
     {onBack && <div><Button variant="ghost" onClick={onBack}>Back to team details</Button></div>}
     {error && <Notice tone="danger">{error}</Notice>}{success && <Notice tone="success">{success}</Notice>}
     <div className="accounts-section-heading"><div><h2>Your teams</h2><p>Each workspace has its own policies, skills, and request logs.</p></div><Badge>{teams.length} {teams.length === 1 ? "team" : "teams"}</Badge></div>
-    {loading && !teams.length ? <LoadingState label="Loading your teams" /> : !teams.length ? <EmptyState icon="team" title="Your first team starts here" description="Create a workspace and bring your model traffic and teammates together." action={<Button variant="primary" icon="plus" onClick={() => { setCreateOpen(true); setDialogError(""); }}>Create a team</Button>} /> : <div className="accounts-team-grid">{teams.map((org) => <article className={`accounts-team-card${user?.org_id === org.id ? " accounts-team-current" : ""}`} key={org.id}>
-      <div className="accounts-team-card-top"><span className="accounts-team-mark"><AppIcon name="team" size={21} /></span>{user?.org_id === org.id && <Badge tone="success">Current workspace</Badge>}</div>
+    {loading && !teams.length ? <LoadingState label="Loading your teams" /> : !teams.length ? <EmptyState title="No teams yet" description="Create a team to manage policies, keys, and membership." action={<Button variant="primary" icon="plus" onClick={() => { setCreateOpen(true); setDialogError(""); }}>Create a team</Button>} /> : <div className="accounts-team-grid">{teams.map((org) => <article className={`accounts-team-card${user?.org_id === org.id ? " accounts-team-current" : ""}`} key={org.id}>
+      <div className="accounts-team-info"><div className="accounts-team-card-top">{user?.org_id === org.id && <Badge tone="success">Current workspace</Badge>}</div>
       <h3>{org.name}</h3><p className="accounts-mono accounts-copy">{org.slug}</p><p className="accounts-copy">Created <time dateTime={org.created_at}>{new Date(org.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</time></p>
-      <Button variant={user?.org_id === org.id ? "secondary" : "primary"} icon="arrow" loading={switching === org.id} disabled={Boolean(switching)} onClick={() => void switchTeam(org)}>{user?.org_id === org.id ? "Open team" : "Switch workspace"}</Button>
-      <div className="accounts-team-card-footer"><Button variant="ghost" onClick={() => { setRenameTarget(org); setEditName(org.name); setDialogError(""); }} aria-label={`Rename ${org.name}`}>Rename</Button><Button variant="ghost" className="accounts-danger-text" onClick={() => { setDeleteTarget(org); setSignature(""); setDialogError(""); }} aria-label={`Delete ${org.name}`}>Delete team</Button></div>
+      </div><div className="accounts-team-actions"><Button variant={user?.org_id === org.id ? "secondary" : "primary"} icon="arrow" loading={switching === org.id} disabled={Boolean(switching)} onClick={() => void switchTeam(org)}>{user?.org_id === org.id ? "Open team" : "Switch workspace"}</Button>
+      <div className="accounts-team-card-footer"><Button variant="ghost" onClick={() => { setRenameTarget(org); setEditName(org.name); setDialogError(""); }} aria-label={`Rename ${org.name}`}>Rename</Button><Button variant="ghost" className="accounts-danger-text" onClick={() => { setDeleteTarget(org); setSignature(""); setDialogError(""); }} aria-label={`Delete ${org.name}`}>Delete team</Button></div></div>
     </article>)}</div>}
     <Dialog open={createOpen} onClose={() => setCreateOpen(false)} title="Create a team" description="You will become an administrator of the new workspace." dismissible={!creating} footer={<><Button onClick={() => setCreateOpen(false)} disabled={creating}>Cancel</Button><Button variant="primary" type="submit" form="accounts-create-team" loading={creating}>Create team</Button></>}>
       <form id="accounts-create-team" className="ui-form" onSubmit={create}><Field label="Team name" hint="Optional. Leave empty to use the next available Team number."><input className="ui-input" value={newName} onChange={(event) => setNewName(event.target.value)} maxLength={120} placeholder="e.g. Product engineering" autoFocus /></Field>{dialogError && <Notice tone="danger">{dialogError}</Notice>}</form>
